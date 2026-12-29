@@ -1,11 +1,13 @@
 import csv
 import argparse
 
-def ler_resultados(caminho):
-    """Lê o CSV e devolve a lista de resultados como floats."""
+def ler_resultados(caminho, ativo=None):
+    """Lê os resultados do CSV, opcionalmente filtrados por ativo."""
     resultados = []
     with open(caminho, newline="") as f:
         for linha in csv.DictReader(f):
+            if ativo is not None and linha["ativo"] != ativo:
+                continue
             resultados.append(float(linha["resultado"]))
     return resultados
 
@@ -64,11 +66,15 @@ def main():
         default="exemplo_trades.csv",   
         help="caminho para o ficheiro CSV (por omissão: exemplo_trades.csv)",
     )
+    parser.add_argument("--ativo", help="analisar apenas este ativo (ex.: EURUSD)")
     args = parser.parse_args()
 
-    resultados = ler_resultados(args.ficheiro)
+    resultados = ler_resultados(args.ficheiro, args.ativo)
     if not resultados:
-        print("Sem trades.")
+        if args.ativo is None:
+            print("Sem trades.")
+        else:
+            print(f"Sem trades para o ativo {args.ativo}.")
         return
 
     print(f"Total:        {total(resultados):.2f}")
