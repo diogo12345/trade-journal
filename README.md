@@ -19,6 +19,13 @@ cd trade-journal
 python3 analise.py
 ```
 
+Para analisar apenas um ativo, indica o nome tal como aparece na coluna
+`ativo`. Sem `--ativo`, são usados todos os registos.
+
+```bash
+python3 analise.py exemplo_trades.csv --ativo EURUSD
+```
+
 ## Formato do CSV
 
 ```csv
